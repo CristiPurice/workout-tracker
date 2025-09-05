@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Workout Tracker</title>
+
+  <!-- Apple iOS PWA meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Workout">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <meta name="theme-color" content="#0a84ff">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">Workout Tracker</div>
+    <div class="actions">
+      <button id="themeToggle" class="btn" aria-label="Schimbă tema">🌗</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Progres azi <span id="todayLabel"></span></div>
+          <div class="sub" id="todaySets">0/0 seturi</div>
+        </div>
+        <div class="progress"><div class="progress-bar" id="todayBar"></div></div>
+        <div class="row mt">
+          <button class="btn" id="resetToday">Reset azi</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Progres săptămânal</div>
+          <div class="sub" id="weekSets">0/0 seturi</div>
+        </div>
+        <div class="progress"><div class="progress-bar" id="weekBar"></div></div>
+        <div class="row mt">
+          <button class="btn" id="resetWeek">Reset săptămână</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <div class="card-title">Plan de exerciții</div>
+        <div class="row gap">
+          <button class="btn" id="addExercise">Adaugă</button>
+          <button class="btn" id="exportJson">Export JSON</button>
+          <label class="btn filelabel">
+            Import JSON
+            <input id="importJson" type="file" accept="application/json" hidden>
+          </label>
+        </div>
+      </div>
+
+      <ul id="list" class="list" aria-live="polite"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Import rapid din text</div>
+      <p class="sub">Lipește o listă, o linie/exercițiu. Ex.: “Genuflexiuni – 4x12”. Va înlocui planul curent.</p>
+      <textarea id="importText" class="textarea" placeholder="Genuflexiuni – 4x12
+Împins la piept – 4x10
+Îndreptări – 3x8"></textarea>
+      <div class="row gap mt">
+        <button class="btn" id="importBtn">Importă planul</button>
+        <button class="btn" id="clearText">Golește</button>
+      </div>
+    </section>
+
+    <p class="footnote">Datele se salvează local (localStorage). Pentru instalare pe iPhone: deschide în Safari, Share → Add to Home Screen.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
